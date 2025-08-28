@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Registration Form</title>
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            min-height: 60px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const GstRegistrationForm = () => {
+            const [formData, setFormData] = useState({
+                legalName: "",
+                pan: "",
+                email: "",
+                mobile: "",
+                businessType: "",
+                address: "",
+                bankAccount: "",
+                ifsc: "",
+            });
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                console.log("GST Registration Data:", formData);
+                alert("Form submitted! Check console for data.");
+            };
+
+            return React.createElement('div', { className: 'container' },
+                React.createElement('h2', null, 'GST Registration - Minimum Requirements'),
+                React.createElement('form', { onSubmit: handleSubmit },
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'Legal Name of Business'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'legalName',
+                            value: formData.legalName,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'PAN'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'pan',
+                            value: formData.pan,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'Email'),
+                        React.createElement('input', {
+                            type: 'email',
+                            name: 'email',
+                            value: formData.email,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'Mobile'),
+                        React.createElement('input', {
+                            type: 'tel',
+                            name: 'mobile',
+                            value: formData.mobile,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'Business Type'),
+                        React.createElement('select', {
+                            name: 'businessType',
+                            value: formData.businessType,
+                            onChange: handleChange,
+                            required: true
+                        },
+                            React.createElement('option', { value: '' }, '-- Select --'),
+                            React.createElement('option', { value: 'proprietorship' }, 'Proprietorship'),
+                            React.createElement('option', { value: 'partnership' }, 'Partnership'),
+                            React.createElement('option', { value: 'llp' }, 'LLP'),
+                            React.createElement('option', { value: 'company' }, 'Company'),
+                            React.createElement('option', { value: 'trust' }, 'Trust / NGO')
+                        )
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'Business Address'),
+                        React.createElement('textarea', {
+                            name: 'address',
+                            value: formData.address,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'Bank Account Number'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'bankAccount',
+                            value: formData.bankAccount,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', null, 'IFSC Code'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'ifsc',
+                            value: formData.ifsc,
+                            onChange: handleChange,
+                            required: true
+                        })
+                    ),
+                    React.createElement('button', { type: 'submit' }, 'Submit')
+                )
+            );
+        };
+
+        const App = () => {
+            return React.createElement('div', null,
+                React.createElement('h1', null, 'GST Registration Form'),
+                React.createElement(GstRegistrationForm, null)
+            );
+        };
+
+        ReactDOM.render(React.createElement(App), document.getElementById('root'));
+    </script>
+</body>
+</html>
